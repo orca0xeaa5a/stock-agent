@@ -1,0 +1,23 @@
+{
+  "messageVersion": "1.0",
+  "agent": {
+    "name": "TradeAgent",
+    "id": "AGENT123",
+    "alias": "TESTALIAS",
+    "version": "DRAFT"
+  },
+  "inputText": "삼성전자 애널리스트 의견",
+  "sessionId": "session-12345",
+  "actionGroup": "StockOpinionsActionGroup",
+  "apiPath": "/stock/opinions",
+  "httpMethod": "GET",
+  "parameters": [
+    {
+      "name": "query",
+      "type": "string",
+      "value": "삼성전자"
+    }
+  ],
+  "sessionAttributes": {},
+  "promptSessionAttributes": {}
+}

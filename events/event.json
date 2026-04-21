@@ -1,0 +1,35 @@
+{
+  "messageVersion": "1.0",
+  "agent": {
+    "name": "TradeAgent",
+    "id": "AGENT123",
+    "alias": "TESTALIAS",
+    "version": "DRAFT"
+  },
+  "inputText": "삼성전자 정보 좀 가져와봐",
+  "sessionId": "session-12345",
+  "actionGroup": "StockInfoActionGroup",
+  "apiPath": "/stock/info",
+  "httpMethod": "GET",
+  "parameters": [
+    {
+      "name": "query",
+      "type": "string",
+      "value": "삼성전자"
+    },
+    {
+      "name": "n_days",
+      "type": "integer",
+      "value": "5"
+    }
+  ],
+  "requestBody": {
+    "content": {
+      "application/json": {
+        "properties": []
+      }
+    }
+  },
+  "sessionAttributes": {},
+  "promptSessionAttributes": {}
+}

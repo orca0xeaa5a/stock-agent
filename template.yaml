@@ -1,0 +1,99 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: >
+  auto-trade-action-group
+
+  Bedrock Action Group for Stock Info
+
+Parameters:
+  KrxId:
+    Type: String
+    Description: KRX Portal ID for pykrx
+    Default: "ju1730"
+  KrxPw:
+    Type: String
+    NoEcho: true
+    Description: KRX Portal Password for pykrx
+    Default: "zxcv11441@"
+
+Globals:
+  Function:
+    Timeout: 30
+    MemorySize: 512
+    LoggingConfig:
+      LogFormat: JSON
+
+Resources:
+  StockInfoFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: src/
+      Handler: app.info_handler
+      Runtime: python3.12
+      Architectures:
+        - x86_64
+      Environment:
+        Variables:
+          LOG_LEVEL: INFO
+          KRX_ID: !Ref KrxId
+          KRX_PW: !Ref KrxPw
+
+  StockInfoFunctionPermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      Action: lambda:InvokeFunction
+      FunctionName: !Ref StockInfoFunction
+      Principal: bedrock.amazonaws.com
+
+  StockNewsFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: src/
+      Handler: app.news_handler
+      Runtime: python3.12
+      Architectures:
+        - x86_64
+      Environment:
+        Variables:
+          LOG_LEVEL: INFO
+          KRX_ID: !Ref KrxId
+          KRX_PW: !Ref KrxPw
+
+  StockNewsFunctionPermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      Action: lambda:InvokeFunction
+      FunctionName: !Ref StockNewsFunction
+      Principal: bedrock.amazonaws.com
+
+  StockOpinionsFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: src/
+      Handler: app.opinions_handler
+      Runtime: python3.12
+      Architectures:
+        - x86_64
+      Environment:
+        Variables:
+          LOG_LEVEL: INFO
+          KRX_ID: !Ref KrxId
+          KRX_PW: !Ref KrxPw
+
+  StockOpinionsFunctionPermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      Action: lambda:InvokeFunction
+      FunctionName: !Ref StockOpinionsFunction
+      Principal: bedrock.amazonaws.com
+
+Outputs:
+  StockInfoFunctionArn:
+    Description: "Stock Info Lambda Function ARN"
+    Value: !GetAtt StockInfoFunction.Arn
+  StockNewsFunctionArn:
+    Description: "Stock News Lambda Function ARN"
+    Value: !GetAtt StockNewsFunction.Arn
+  StockOpinionsFunctionArn:
+    Description: "Stock Opinions Lambda Function ARN"
+    Value: !GetAtt StockOpinionsFunction.Arn

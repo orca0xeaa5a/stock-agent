@@ -1,0 +1,5 @@
+pykrx>=1.0.42
+yfinance>=0.2.33
+requests>=2.31.0
+beautifulsoup4>=4.12.2
+boto3>=1.34.0
